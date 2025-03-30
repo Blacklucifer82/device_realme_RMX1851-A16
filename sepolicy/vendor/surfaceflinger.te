@@ -1,2 +1,4 @@
 allow surfaceflinger hal_graphics_composer_default:dir search;
 allow surfaceflinger hal_graphics_composer_default:file { read open getattr };
+dontaudit surfaceflinger vendor_firmware_file:dir search;
+dontaudit surfaceflinger vendor_firmware_file:file read;
