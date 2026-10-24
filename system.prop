@@ -167,3 +167,8 @@ ro.infinity.camera=16MP + 5MP
 
 #Device name
 ro.product.marketname=Realme 3 Pro
+
+# Logging
+log.tag.SatelliteController=I
+log.tag.TelephonyConfigUpdateInstallReceiver=I
+log.tag.cnss-daemon=W
