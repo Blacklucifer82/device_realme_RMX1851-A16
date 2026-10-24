@@ -156,3 +156,8 @@ persist.sys.wfd.virtual=0
 
 # Lunaris Maintainer
 ro.lunaris.maintainer=Sourabh
+
+# Logging
+log.tag.SatelliteController=I
+log.tag.TelephonyConfigUpdateInstallReceiver=I
+log.tag.cnss-daemon=W
