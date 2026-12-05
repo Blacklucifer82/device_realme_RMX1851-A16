@@ -183,6 +183,9 @@ TARGET_USE_AOSP_SURFACEFLINGER := true
 # Updater
 AB_OTA_UPDATER := false
 
+# Torch Light Strength
+$(call soong_config_set,libcameraservice,ext_lib,//$(DEVICE_PATH):libcameraservice_extension.RMX1851)
+
 # Verified Boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
