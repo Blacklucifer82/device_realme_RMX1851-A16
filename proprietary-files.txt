@@ -61,8 +61,8 @@ vendor/lib/rfsa/adsp/libsns_device_mode_skel.so
 vendor/lib/rfsa/adsp/libsns_low_lat_stream_skel.so
 vendor/lib/rfsa/adsp/libthread_blur_skel.so
 
-# ANT+ (system) - from LA.QSSI.15.0.r1-13300-qssi.0
-system_ext/lib64/com.qualcomm.qti.ant@1.0.so|7da2854d676426e03ea5d5ff0da49044b0c20c8a
+# ANT+ (system) - from LA.QISI.17.0.r1-02900-qssi.0
+system_ext/lib64/com.qualcomm.qti.ant@1.0.so|de4836bd2e4c23a695efe6ff2a2f79e03e8f594c
 
 # ANT+ (vendor)
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
@@ -423,22 +423,22 @@ vendor/firmware/dpAP_full.mbn
 vendor/firmware/dpAP_mini.mbn
 vendor/firmware/dpMSA.mbn
 
-# DPM (system) - from LA.QSSI.15.0.r1-13300-qssi.0
-system/framework/tcmclient.jar|de34d4305038f6fcf3cb314fd352ac54cec7e928
-system/lib64/vendor.qti.diaghal-V1-ndk.so|ac3381b74861e15a8fb2842dd8d929c97a5f0fa1
-system_ext/bin/dpmd|bb4195a73a7e8a9abf02fb156cc27b7bb2c3a664
+# DPM (system) - from LA.QISI.17.0.r1-02900-qssi.0
+system/framework/tcmclient.jar|698a8c8e39b6dfee0e10b31aa0d50c6cc223a586
+system/lib64/vendor.qti.diaghal-V1-ndk.so|583ec51dad8ebb862a1fa22492c2ab662fa81154
+system_ext/bin/dpmd|938b8aa7d2c6d1bd37344ea38c35b62c17d15bde
 system_ext/etc/dpm/dpm.conf|95e27da8c989e96c6faea6f0697bce11955b62a5
-system_ext/etc/init/dpmd.rc|738b638ff04cda368e22c03e16baf90ba157a6fc
+system_ext/etc/init/dpmd.rc|e9af21d1ac999fd7c6ed04378e1cfc48734ef1ab
 system_ext/etc/permissions/com.qti.dpmframework.xml|c4b7ad0879d00c1eba4f3fe3a88ddb8aa153629a
 system_ext/etc/permissions/dpmapi.xml|255903759a60a31c0876ec004e74554c753270fe
-system_ext/framework/com.qti.dpmframework.jar|9843c8769469a6d8e3ddcd0aab709bf77c57128e
-system_ext/framework/dpmapi.jar|504f269da33eae85b458dddcc99209f21506ce5c
-system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so|c829dd39d50769ffa52e0eafe722e5e1261aa5e8
-system_ext/lib64/libdpmctmgr.so|ab4c4ad66e6e27cf29ef98920a028f45c737a40b
-system_ext/lib64/libdpmfdmgr.so|7935031c23d1561d746f1dc6c55983fe47bb5aba
-system_ext/lib64/libdpmframework.so|7728504beca47245f14d4d7b40599d209d73640f
-system_ext/lib64/libdpmtcm.so|9a6093944228ebe7fb1c7387a14cc114853c5278
-system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk|158a598891636edcd4a90cfbec65443d2a7161a8
+system_ext/framework/com.qti.dpmframework.jar|f6c04bb8e644fef8f95842b23d5796aaef5f9f83
+system_ext/framework/dpmapi.jar|7193ca8b003c10f750fdedf566df04b8cf77bc89
+system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so|a425c899be008b3f5fc861d54c41e53ec12ef25c
+system_ext/lib64/libdpmctmgr.so|835c9214a2cc314e2ec087863a3b64fcc5765d34
+system_ext/lib64/libdpmfdmgr.so|16a45e2cde07c45afc0dfe1f34c49d7d1a33c7a4
+system_ext/lib64/libdpmframework.so|43ea419b23ba453ba3cd7d4056cdf4aa93ca471d
+system_ext/lib64/libdpmtcm.so|868b2321ccafab7e92582f410e33f402e6d0e475
+system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk|5e18b5b5fd9543e368c0fe0b4a5fbf25e18dfe35
 
 # DPM (vendor)
 vendor/bin/dpmQmiMgr
@@ -655,27 +655,28 @@ vendor/etc/vintf/manifest/android.hardware.health@2.1.xml
 vendor/lib/hw/android.hardware.health@2.0-impl-2.1-qti.so;MODULE=android.hardware.health@2.1-impl-qti
 vendor/lib64/hw/android.hardware.health@2.0-impl-2.1-qti.so;MODULE=android.hardware.health@2.1-impl-qti
 
-# IMS (system) - from LA.QSSI.15.0.r1-13300-qssi.0
-system_ext/app/ImsRcsService/ImsRcsService.apk|8a421431e6dcdadf281a55861c7256e24f6e223c
+# IMS (system) - from LA.QISI.17.0.r1-02900-qssi.0
+system_ext/app/ImsRcsService/ImsRcsService.apk|d79abc8a79becb0de7725aba7ffc6f38cb9b30f8
 system_ext/etc/permissions/vendor.qti.ims.rcsservice.xml|c5c9dd633c3f5450f315017cd4645a11de3d7ed3
-system_ext/framework/vendor.qti.ims.connectionaidlservice-V1-java.jar|3641e287eaeb8fb936a16cdf260f09719bf0f5d4
-system_ext/framework/vendor.qti.ims.factory-V2.0-java.jar|79e52a4c2fd9bf2b972399568ee84c017b6f24ab
-system_ext/framework/vendor.qti.ims.factory-V2.1-java.jar|9724b39093bb929455beb41a26ae8768694ea343
-system_ext/framework/vendor.qti.ims.factory-V2.2-java.jar|d751e2d8c2c6b8f0345f6e2e70e07c4bd68afc60
-system_ext/framework/vendor.qti.ims.factoryaidlservice-V1-java.jar|5c3c778777f3b6bd22aa14a6c2c2a8b61bc5b656
-system_ext/framework/vendor.qti.ims.rcssipaidlservice-V1-java.jar|a7d2a6c9639dfb9dfbdc5361606b419a0384b8d0
-system_ext/framework/vendor.qti.ims.rcsuceaidlservice-V1-java.jar|26388f7cd876286822e536bb76b1277ef1dc76fa
+system_ext/framework/vendor.qti.ims.connectionaidlservice-V1-java.jar|10fb9cd8c1266d444279dcc7033fda9343283a7c
+system_ext/framework/vendor.qti.ims.factory-V2.0-java.jar|c41d2de394df72250916d9e72947a05f1d128ecc
+system_ext/framework/vendor.qti.ims.factory-V2.1-java.jar|19845521985009fe4c5ff380bebf29bb29ab16cc
+system_ext/framework/vendor.qti.ims.factory-V2.2-java.jar|f1ce2cc92b3c14f41add193134aea2b0d5e18ff1
+system_ext/framework/vendor.qti.ims.factoryaidlservice-V1-java.jar|ec81acad06c718e82902ef1a131ab9e4b2907985
+system_ext/framework/vendor.qti.ims.rcssipaidlservice-V1-java.jar|5d56dfa308490fa0f6549d4ea7f1347906d869fd
+system_ext/framework/vendor.qti.ims.rcsuceaidlservice-V1-java.jar|5e269061c245844c8520cd638cca4dcbb2be1f2d
 system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so|0b61c9104edbcf3284daae09b253b2acbed65ad6
-system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so|7616e2b6a8cb3dd2c7c594eed1b16417a1257125
-system_ext/lib64/lib-imsvideocodec.so|2db5b8c344b6de05dba4f9a1449fd74e17d78819
-system_ext/lib64/lib-imsvt.so|4974ce1e4fb36532a216b97f89c570e677cbaebb
-system_ext/lib64/lib-imsvtextutils.so|acce4410add2b5088adab8f7b4e37e36e0c09105
-system_ext/lib64/lib-imsvtutils.so|8a1e06e3edf157b3cba2e608daf70ff0afa823d4
-system_ext/lib64/libdiag_system.so|d73c877aaf15e63bcdb0e790dc451d9b88917a10
-system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so|c27f4e77d677a3e8d1c1c91ca1b40958dfb7f9d6
-system_ext/lib64/vendor.qti.diaghal@1.0.so|f33d7eb1654c5d9acba02376891df1bbe87d3f57
-system_ext/lib64/vendor.qti.imsrtpservice@3.0.so|961321653e924726bd01af6bfbb33c6740bc66af
-system_ext/lib64/vendor.qti.imsrtpservice@3.1.so|33008343e8ac15821278faecc1c234e8bea3fe2d
+system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so|ff050ce058044d979cb7e8889139de90b354d288
+system_ext/lib64/lib-imsvideocodec.so|25df0d092c3ad19fc9ae6255a1a0d9e38c12fec4
+system_ext/lib64/lib-imsvt.so|bbd274060af01e667e435cfc514b012647345671
+system_ext/lib64/lib-imsvtextutils.so|e7d6b404159ba970716dd9775dcae82d5d559f52
+system_ext/lib64/lib-imsvtutils.so|342058bb0760df3dee280b9633de4500f5587b4a
+system_ext/lib64/libdiag_system.so|b6ddf8f5ebee17d7b43510011cd9fe7c9ff6556b
+system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so|c86ebdc89a02eae68bb156c3f6874f89017b16ff
+system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so|b5dad10fe513e91945ee994dc3a630a75fcade39
+system_ext/lib64/vendor.qti.diaghal@1.0.so|8c0c3190651aa188732790f2dadcc21662c359ba
+system_ext/lib64/vendor.qti.imsrtpservice@3.0.so|0dcb780c95bb325620cb276ce6065d66e0807ac3
+system_ext/lib64/vendor.qti.imsrtpservice@3.1.so|684587364454cfca33c6c3e17c94a8539e2c46e9
 
 # IMS (vendor)
 vendor/bin/ims_rtp_daemon
@@ -749,11 +750,11 @@ vendor/lib64/libkeymasterprovision.so
 vendor/lib64/libkeymasterutils.so
 vendor/lib64/libqtikeymaster4.so
 
-# Latency - from LA.QSSI.15.0.r1-13300-qssi.0
-system_ext/framework/vendor.qti.hardware.data.latency-V1.0-java.jar|faa392138fb5aa03834f7ba4b7342f48976914ec
-system_ext/framework/vendor.qti.latency-V2.0-java.jar|0fdfcb692c89064e7721860b537fee76ca3023e3
-system_ext/lib64/vendor.qti.hardware.data.latency@1.0.so|eb3b2ef8054d312be7230c52297b8a2bec3111a9
-system_ext/lib64/vendor.qti.latency@2.0.so|6516832f09d939d65b30a3ac087c7f15dc392a27
+# Latency - from LA.QISI.17.0.r1-02900-qssi.0
+system_ext/framework/vendor.qti.hardware.data.latency-V1.0-java.jar|a742c9b13705b923fc3871f774cb9bea065a84d2
+system_ext/framework/vendor.qti.latency-V2.0-java.jar|262d9e6a8086e7fe576aacec384834c3a8c53f07
+system_ext/lib64/vendor.qti.hardware.data.latency@1.0.so|31667f4fd48b008017abba111beefa67d409c689
+system_ext/lib64/vendor.qti.latency@2.0.so|d3c3cb111604ef18bf277e962fd33f7326eef857
 
 # Listen
 vendor/lib/libadpcmdec.so
