@@ -48,13 +48,13 @@
     </reference>
     <reference name="DEFAULT_MEDIA_VOLUME_CURVE_HEADSET">
     <!-- Dedicated Curve for Wired Headset/Earphones: Gentle low volume & clean distortion-free top -->
-        <point>1,-7800</point>
-        <point>10,-6000</point>
-        <point>20,-4800</point>
-        <point>35,-3600</point>
-        <point>50,-2600</point>
-        <point>65,-1800</point>
-        <point>80,-1100</point>
+        <point>1,-8600</point>
+        <point>10,-6800</point>
+        <point>20,-5600</point>
+        <point>35,-4300</point>
+        <point>50,-3100</point>
+        <point>65,-2100</point>
+        <point>80,-1200</point>
         <point>90,-600</point>
         <point>100,-250</point>
     </reference>
