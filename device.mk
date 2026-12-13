@@ -435,6 +435,7 @@ PRODUCT_PACKAGES += \
     libwifi-hal-qcom \
     libwpa_client \
     WifiOverlay \
+    TetheringConfigOverlay \
     DeviceAsWebcamOverlay \
     wpa_supplicant \
     wpa_supplicant.conf
