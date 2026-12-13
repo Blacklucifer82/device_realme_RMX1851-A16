@@ -67,6 +67,13 @@ prebuilt_etc {
     soc_specific: true,
 }
 
+prebuilt_etc {
+    name: "init.rmx1851.usb.rc",
+    src: "etc/init.rmx1851.usb.rc",
+    sub_dir: "init/hw",
+    soc_specific: true,
+}
+
 // Init scripts
 
 sh_binary {
