@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Use BPF offload for tethering. Disabled for 4.9 kernel -->
+    <!-- Use BPF offload for tethering. Disabled for 4.9 kernel (rmnet_data type 530) -->
     <bool translatable="false" name="config_tether_enable_bpf_offload">false</bool>
 </resources>
