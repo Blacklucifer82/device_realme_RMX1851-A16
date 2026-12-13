@@ -10,6 +10,13 @@ persist.log.tag.OpenGLRenderer=S
 # Seamless transfer
 sys.fflag.override.settings_seamless_transfer=true
 
+# Volume steps
+ro.config.media_vol_steps=25
+ro.config.vc_call_vol_steps=10
+ro.config.ring_vol_steps=15
+ro.config.notification_vol_steps=15
+ro.config.alarm_vol_steps=15
+
 # enable debugging
 persist.sys.usb.config=mtp,adb
 ro.adb.secure=0
