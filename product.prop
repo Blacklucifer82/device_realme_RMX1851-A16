@@ -11,7 +11,7 @@ persist.log.tag.OpenGLRenderer=S
 sys.fflag.override.settings_seamless_transfer=true
 
 # Volume steps
-ro.config.media_vol_steps=25
+ro.config.media_vol_steps=15
 ro.config.vc_call_vol_steps=10
 ro.config.ring_vol_steps=15
 ro.config.notification_vol_steps=15
