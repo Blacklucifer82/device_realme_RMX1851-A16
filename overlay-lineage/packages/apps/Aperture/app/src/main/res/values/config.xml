@@ -18,7 +18,8 @@
 
     <!-- An array of triplets made of (camera ID, qualities, framerates). -->
     <string-array name="config_additionalVideoConfigurations">
-        <item>0</item> <item>sd|hd|fhd|uhd</item> <item>60</item>
+        <item>0</item> <item>sd|hd|fhd</item> <item>60</item>
+        <item>0</item> <item>uhd</item> <item>-60</item>
         <item>1</item> <item>sd|hd|fhd</item> <item>30</item>
     </string-array>
 </resources>
