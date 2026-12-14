@@ -336,7 +336,6 @@ PRODUCT_PACKAGES += \
     init.qcom.sh \
     init.qcom.usb.rc \
     init.qcom.usb.sh \
-    init.rmx1851.usb.rc \
     init.recovery.qcom.rc \
     init.target.rc \
     ueventd.qcom.rc \
