@@ -43,6 +43,8 @@ lib_fixups: lib_fixups_user_type = {
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'libmmosal',
+        'vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0',
+        'vendor.oppo.hardware.camera.oppoHalAssist@1.0',
         'vendor.qti.hardware.data.latency@1.0',
         'vendor.qti.hardware.fm@1.0',
         'vendor.qti.hardware.wifidisplaysession@1.0',
