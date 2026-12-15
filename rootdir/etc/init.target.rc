@@ -27,6 +27,7 @@
 #
 #
 
+on early-init
     # Start audio adsp rpc daemon at early init stage
     start vendor.audioadsprpcd_audiopd
 

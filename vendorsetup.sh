@@ -24,8 +24,4 @@ if [ ! -d "vendor/realme/RMX1851" ]; then
     git clone https://github.com/Blacklucifer82/vendor-realme-RMX1851-A16.git -b 17 vendor/realme/RMX1851
 fi
 
-# Dolby
-if [ ! -d "vendor/lunaris/dolby" ]; then
-    echo "Cloning Lunaris Dolby..."
-    git clone https://github.com/Blacklucifer82/vendor_lunaris_dolby.git vendor/lunaris/dolby
-fi
+

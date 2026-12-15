@@ -4,6 +4,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+TARGET_BOARD_PLATFORM := sdm710
+
+# Data Services (4.9 kernel)
+$(call soong_config_set,rmnetctl,old_rmnet_data,true)
+
 # Realme 3 Pro is a product launched with pie
 $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
 
@@ -15,9 +20,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/realme/RMX1851/RMX1851-vendor.mk)
 
-# Add common definitions for Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
-
 OVERRIDE_PRODUCT_COMPRESSED_APEX := false
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
@@ -27,7 +29,7 @@ PRODUCT_PACKAGES += \
     audio.bluetooth.default
 
 # Audio
-AUDIO_CONFIG_DIR := hardware/qcom-caf/sm8350/audio/configs/sdm710
+AUDIO_CONFIG_DIR := hardware/qcom-caf/sdm845/audio/configs/sdm710
 
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
@@ -124,9 +126,6 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
 PRODUCT_DEX_PREOPT_MODULE_CONFIGS += qti-telephony-common=disable
 DEXPREOPT_DISABLED_MODULES += qti-telephony-common
 
-# Dolby
-$(call inherit-product, vendor/lunaris/dolby/dolby.mk)
-
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
@@ -191,7 +190,9 @@ PRODUCT_PACKAGES += \
 
 # Lineage Health
 PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default
+    vendor.lineage.health-service.default \
+    android.hardware.health-service.qti \
+    android.hardware.health-service.qti_recovery
 
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/mmi_charging_enable)
 
@@ -300,8 +301,8 @@ PRODUCT_PACKAGES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
-    libqti-perfd-client \
+    android.hardware.power-service \
+    android.hardware.power-impl \
     vendor.qti.hardware.perf@2.0.vendor
 
 PRODUCT_COPY_FILES += \
@@ -344,11 +345,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
 
-# Realme specific packages
-PRODUCT_PACKAGES += \
-    RealmeDoze \
-    RealmeParts
-
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp_whitelist_org.device.Realmeparts.xml:system/etc/permissions/privapp_whitelist_org.device.Realmeparts.xml
 
@@ -373,11 +369,10 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/usb/etc \
     hardware/qcom-caf/sdm845 \
     hardware/google/interfaces \
-    hardware/google/pixel/pixelstats \
-    hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr \
-    hardware/qcom-caf/common/libqti-perfd-client \
-    hardware/nxp
+    hardware/nxp \
+    hardware/qcom/wlan \
+    hardware/qcom/wlan/qcwcn \
+    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
 
 # SystemUI
 EXCLUDE_SYSTEMUI_TESTS := true
@@ -397,11 +392,7 @@ PRODUCT_PACKAGES += \
     qti-telephony-utils \
     qti_telephony_utils.xml \
     qti-telephony-utils-prd \
-    qti_telephony_utils_prd.xml \
-    telephony-ext
-
-PRODUCT_BOOT_JARS += \
-    telephony-ext
+    qti_telephony_utils_prd.xml
 
 # Thermal
 PRODUCT_PACKAGES += \
