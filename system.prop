@@ -12,8 +12,12 @@ ro.camera.hfr.enable=0
 persist.camera.HAL3.enabled=1
 ro.camera.relight.enable=0
 ro.camera.attr.detect.enable=1
-vendor.camera.aux.packagelist=org.lineageos.aperture,com.google.android.GoogleCamera,com.camera.lmc84r7
-persist.vendor.camera.privapp.list=org.lineageos.aperture,com.google.android.GoogleCamera,com.camera.lmc84r7
+ro.oplus.system.camera.name=com.oppo.camera
+ro.oppo.version=V6.0
+persist.sys.oppo.region=IN
+ro.separate.soft=18621
+vendor.camera.aux.packagelist=com.oppo.camera,org.lineageos.aperture,com.google.android.GoogleCamera,com.camera.lmc84r7
+persist.vendor.camera.privapp.list=com.oppo.camera,org.lineageos.aperture,com.google.android.GoogleCamera,com.camera.lmc84r7
 
 # Charger
 ro.charger.enable_suspend=true

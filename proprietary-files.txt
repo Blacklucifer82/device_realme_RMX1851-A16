@@ -222,6 +222,20 @@ vendor/lib64/libvidhance.so
 vendor/lib64/qcom.camera.log.so
 vendor/lib64/vendor.oplus.hardware.commondcs@1.0.so
 
+# Stock Camera
+system/etc/permissions/oppo-features.xml
+system/etc/permissions/privapp-permissions-oppocamera.xml
+system/lib64/vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0.so
+system/lib64/vendor.oppo.hardware.camera.oppoHalAssist@1.0.so
+system/priv-app/OppoCamera/OppoCamera.apk
+vendor/bin/hw/vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0-service
+vendor/etc/init/vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0-service.rc
+vendor/lib64/hw/vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0-impl.so
+vendor/lib64/libOppoAlgoClient.so
+vendor/lib64/vendor.oplus.hardware.cammidasservice@1.0.so
+vendor/lib64/vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.oppo.hardware.camera.oppoHalAssist@1.0.so;MODULE_SUFFIX=_vendor
+
 # Camera (Components)
 vendor/lib64/camera/components/com.arcsoft.node.yuvhdr.so
 vendor/lib64/camera/components/com.oppo.node.bokeh.so
