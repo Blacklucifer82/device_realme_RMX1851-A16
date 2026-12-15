@@ -6,6 +6,14 @@ get_prop(platform_app_all, oppo_debug_prop);
 get_prop(platform_app_all, boottime_prop);
 get_prop(platform_app_all, audio_config_prop)
 get_prop(platform_app_all, camera_prop)
+get_prop(platform_app_all, vendor_camera_prop)
+get_prop(platform_app_all, vendor_mpctl_prop)
+get_prop(platform_app_all, persist_camera_prop)
+
+binder_call(platform_app_all, hal_camera_default)
+allow platform_app_all oppo_algo_process_hwservice:hwservice_manager find;
+allow platform_app_all vendor_camera_data_file:dir r_dir_perms;
+allow platform_app_all vendor_camera_data_file:file r_file_perms;
 
 allow platform_app_all sysfs_battery_supply:dir search;
 allow platform_app_all sysfs_battery_supply:file { getattr open read };

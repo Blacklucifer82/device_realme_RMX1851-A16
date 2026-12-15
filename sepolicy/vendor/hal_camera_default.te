@@ -21,3 +21,4 @@ hal_client_domain(hal_camera_default, hal_graphics_allocator)
 dontaudit hal_camera_default property_type:file { getattr open };
 dontaudit hal_camera_default debugfs:file r_file_perms;
 allow hal_camera_default ion_device:chr_file r_file_perms;
+add_hwservice(hal_camera_default, oppo_algo_process_hwservice)
