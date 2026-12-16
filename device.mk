@@ -27,7 +27,7 @@ PRODUCT_PACKAGES += \
     audio.bluetooth.default
 
 # Audio
-AUDIO_CONFIG_DIR := hardware/qcom-caf/sm8350/audio/configs/sdm710
+AUDIO_CONFIG_DIR := hardware/qcom-caf/sdm845/audio/configs/sdm710
 
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
