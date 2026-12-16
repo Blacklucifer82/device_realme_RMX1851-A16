@@ -115,6 +115,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.allocator@1.0-service
 
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
+$(call soong_config_set,libui,additional_gralloc_10_usage_bits,0x2000)
 
 # Dexpreopt
 PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
