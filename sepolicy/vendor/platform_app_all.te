@@ -18,3 +18,4 @@ allow platform_app_all vendor_camera_data_file:file r_file_perms;
 allow platform_app_all sysfs_battery_supply:dir search;
 allow platform_app_all sysfs_battery_supply:file { getattr open read };
 allow platform_app_all sysfs_kgsl:file { getattr open read };
+get_prop(platform_app_all, vendor_display_prop)
