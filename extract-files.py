@@ -18,13 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/realme/RMX1851',
     'hardware/qcom-caf/sdm845',
-    'hardware/qcom-caf/wlan',
-    'vendor/qcom/opensource/commonsys-intf/display',
-    'vendor/qcom/opensource/commonsys/display',
-    'vendor/qcom/opensource/dataservices',
-    'vendor/qcom/opensource/display',
 ]
 
 
@@ -46,7 +40,6 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.oppo.hardware.camera.oppoAlgoProcessService@1.0',
         'vendor.oppo.hardware.camera.oppoHalAssist@1.0',
         'vendor.qti.hardware.data.latency@1.0',
-        'vendor.qti.hardware.fm@1.0',
         'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.latency@2.0',
@@ -58,8 +51,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     ('odm/lib64/mediadrm/libwvdrmengine.so', 'odm/lib64/libwvhidl.so'): blob_fixup()
         .add_needed('libcrypto_shim.so'),
-    ('vendor/lib/hw/android.hardware.health@2.0-impl-2.1-qti.so', 'vendor/lib64/hw/android.hardware.health@2.0-impl-2.1-qti.so'): blob_fixup()
-        .add_needed('libbase_shim.so'),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
          .add_line_if_missing('gettid: 1'),
     'vendor/lib64/libarcsoft_relighting_pro_image.so': blob_fixup()
