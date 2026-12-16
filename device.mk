@@ -143,7 +143,9 @@ PRODUCT_PACKAGES += \
 
 # FM
 PRODUCT_PACKAGES += \
-    FM2
+    FM2 \
+    qcom.fmradio \
+    qcom.fmradio.xml
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
