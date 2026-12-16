@@ -124,9 +124,6 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
 PRODUCT_DEX_PREOPT_MODULE_CONFIGS += qti-telephony-common=disable
 DEXPREOPT_DISABLED_MODULES += qti-telephony-common
 
-# Dolby
-$(call inherit-product, vendor/lunaris/dolby/dolby.mk)
-
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
