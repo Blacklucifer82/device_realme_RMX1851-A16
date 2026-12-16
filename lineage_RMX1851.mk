@@ -6,7 +6,7 @@
 
 # Inherit some common LunarisAOSP stuff
 TARGET_BOOT_ANIMATION_RES := 1080
-TARGET_ENABLE_BLUR := true
+TARGET_LOW_END_BLUR := true
 PERF_ANIM_OVERRIDE := true
 TARGET_DISABLE_EPPE := true
 WITH_GMS ?= false
@@ -19,6 +19,7 @@ $(call inherit-product, $(LOCAL_PATH)/device.mk)
 WITH_BCR := true
 USE_REALITY_ENGINE := true
 TARGET_OPTIMIZED_DEXOPT := true
+SURFACE_FLINGER_BOOST := true
 
 PRODUCT_BRAND := realme
 PRODUCT_DEVICE := RMX1851
