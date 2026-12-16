@@ -45,8 +45,7 @@ BOARD_KERNEL_CMDLINE := \
     swiotlb=1 \
     loop.max_part=7 \
     kpti=off \
-    androidboot.init_fatal_reboot_target=recovery \
-    androidboot.selinux=permissive
+    androidboot.init_fatal_reboot_target=recovery
 
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_SEPARATED_DTBO := true
