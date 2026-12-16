@@ -186,7 +186,7 @@ PRODUCT_ENABLE_UFFD_GC := false
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.lineage
+    android.hardware.lights-service.example
 
 # Lineage Health
 PRODUCT_PACKAGES += \
@@ -399,7 +399,7 @@ PRODUCT_PACKAGES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.3-service.basic
+    android.hardware.usb-service.qti
 
 # Vibrator
 PRODUCT_PACKAGES += \
