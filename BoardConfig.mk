@@ -45,7 +45,8 @@ BOARD_KERNEL_CMDLINE := \
     swiotlb=1 \
     loop.max_part=7 \
     kpti=off \
-    androidboot.init_fatal_reboot_target=recovery
+    androidboot.init_fatal_reboot_target=recovery \
+    androidboot.selinux=permissive
 
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 BOARD_KERNEL_SEPARATED_DTBO := true
@@ -133,6 +134,8 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # QCOM
 BOARD_USES_QCOM_HARDWARE := true
+TARGET_USES_QTI_POWER_HAL := true
+TARGET_USES_INTERACTION_BOOST := true
 
 # Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
