@@ -144,8 +144,7 @@ PRODUCT_PACKAGES += \
 # FM
 PRODUCT_PACKAGES += \
     FM2 \
-    qcom.fmradio \
-    qcom.fmradio.xml
+    qcom.fmradio
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
@@ -304,7 +303,6 @@ PRODUCT_PACKAGES += \
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power-service \
-    android.hardware.power-impl \
     vendor.qti.hardware.perf@2.0.vendor
 
 PRODUCT_COPY_FILES += \
@@ -467,3 +465,7 @@ PRODUCT_PACKAGES += \
     rfs_msm_mpss_readonly_vendor_firmware_symlink \
     rfs_msm_mpss_readwrite_symlink \
     rfs_msm_mpss_shared_symlink
+
+
+-include vendor/lineage-priv/keys/keys.mk
+
