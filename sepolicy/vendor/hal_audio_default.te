@@ -14,3 +14,4 @@ allow hal_audio_default sysfs:dir { read open };
 allow hal_audio_default proc_audio_file:file { read };
 
 dontaudit hal_audio_default default_prop:file { read open getattr };
+dontaudit hal_audio_default cgroup_v2:file r_file_perms;

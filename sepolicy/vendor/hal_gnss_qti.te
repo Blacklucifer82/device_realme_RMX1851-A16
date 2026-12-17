@@ -1,1 +1,2 @@
 get_prop(hal_gnss_qti, vendor_pd_locater_dbg_prop)
+dontaudit hal_gnss_qti cgroup_v2:file r_file_perms;
