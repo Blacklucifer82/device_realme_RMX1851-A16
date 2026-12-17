@@ -172,3 +172,6 @@ ro.product.marketname=Realme 3 Pro
 log.tag.SatelliteController=I
 log.tag.TelephonyConfigUpdateInstallReceiver=I
 log.tag.cnss-daemon=W
+
+# USB UVC
+ro.usb.uvc.disable_video_encode_flag=true
