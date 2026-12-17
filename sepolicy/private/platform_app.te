@@ -3,3 +3,6 @@ allow platform_app config_gz:file r_file_perms;
 
 # allow systemui to set boot animation colors
 set_prop(platform_app, bootanim_system_prop)
+
+# OppoCamera color_accesscontrol check
+dontaudit platform_app default_android_service:service_manager find;
