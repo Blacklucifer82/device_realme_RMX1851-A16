@@ -159,9 +159,10 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # Sepolicy
 TARGET_USES_LOGDUMP_AS_METADATA := true
-include vendor/aospa/sepolicy/libion/sepolicy.mk
+include device/neoteric/sepolicy/libion/sepolicy.mk
 TARGET_EXCLUDE_QCOM_SEPOLICY := true
-include device/qcom/sepolicy_vndr-legacy-um/SEPolicy.mk
+include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
+-include device/neoteric/sepolicy/qcom/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_SEPOLICY_M4DEFS += \
@@ -175,6 +176,9 @@ AB_OTA_UPDATER := false
 
 # Torch Light Strength
 $(call soong_config_set,libcameraservice,ext_lib,//$(DEVICE_PATH):libcameraservice_extension.RMX1851)
+
+# Bluetooth Audio
+$(call soong_config_set_bool,android_hardware_bluetooth_audio,allow_aosp_provider,true)
 
 # Verified Boot
 BOARD_AVB_ENABLE := true

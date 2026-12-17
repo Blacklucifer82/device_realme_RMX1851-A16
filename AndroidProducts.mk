@@ -5,9 +5,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/aospa_RMX1851.mk
+    $(LOCAL_DIR)/neoteric_RMX1851.mk
 
 COMMON_LUNCH_CHOICES := \
-    aospa_RMX1851-userdebug \
-    aospa_RMX1851-eng \
-    aospa_RMX1851-user
+    neoteric_RMX1851-userdebug \
+    neoteric_RMX1851-eng \
+    neoteric_RMX1851-user

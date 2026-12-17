@@ -11,16 +11,16 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from RMX1851 device
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
 
-# Inherit AOSPA / PenguinOS common
+# Inherit Neoteric-OS common
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_USES_BLUR := true
-$(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
+$(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
 
 PRODUCT_BRAND := realme
 PRODUCT_DEVICE := RMX1851
 PRODUCT_MANUFACTURER := realme
 PRODUCT_MODEL := RMX1851
-PRODUCT_NAME := aospa_RMX1851
+PRODUCT_NAME := neoteric_RMX1851
 
 PRODUCT_GMS_CLIENTID_BASE := android-oppo
 
@@ -38,4 +38,4 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.debuggable=1 \
     persist.sys.usb.config=mtp,adb
 
-PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/common/vendor
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/common/vendor -vendor/nxp/opensource
