@@ -404,7 +404,7 @@ PRODUCT_PACKAGES += \
 
 # USB
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.qti
+    android.hardware.usb-service.RMX1851
 
 # Vibrator
 PRODUCT_PACKAGES += \
