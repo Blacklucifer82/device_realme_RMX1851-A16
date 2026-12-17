@@ -22,6 +22,8 @@
 
 #include <inttypes.h>
 #include <unistd.h>
+#include <chrono>
+#include <thread>
 
 namespace android {
 namespace hardware {
@@ -36,7 +38,8 @@ BiometricsFingerprint::BiometricsFingerprint() {
 
 class OplusClientCallback : public vendor::oplus::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback {
 public:
-    OplusClientCallback(sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> clientCallback) : mClientCallback(clientCallback) {}
+    OplusClientCallback(sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> clientCallback, std::atomic<bool>* enumerateDone)
+        : mClientCallback(clientCallback), mEnumerateDone(enumerateDone) {}
     Return<void> onEnrollResult(uint64_t deviceId, uint32_t fingerId,
         uint32_t groupId, uint32_t remaining) {
         return mClientCallback->onEnrollResult(deviceId, fingerId, groupId, remaining);
@@ -63,12 +66,31 @@ public:
 
     Return<void> onEnumerate(uint64_t deviceId, uint32_t fingerId, uint32_t groupId,
         uint32_t remaining) {
+        ALOGD("onEnumerate: dev=%" PRIu64 " fid=%u gid=%u rem=%u", deviceId, fingerId, groupId, remaining);
+        if (remaining == 0 && mEnumerateDone) {
+            mEnumerateDone->store(true);
+        }
         return mClientCallback->onEnumerate(deviceId, fingerId, groupId, remaining);
     }
 
-    Return<void> onTouchUp(uint64_t deviceId) { return Void(); }
-    Return<void> onTouchDown(uint64_t deviceId) { return Void(); }
-    Return<void> onSyncTemplates(uint64_t deviceId, const hidl_vec<uint32_t>& fingerId, uint32_t remaining) { return Void(); }
+    Return<void> onTouchUp(uint64_t deviceId) { (void)deviceId; return Void(); }
+    Return<void> onTouchDown(uint64_t deviceId) { (void)deviceId; return Void(); }
+    Return<void> onSyncTemplates(uint64_t deviceId, const hidl_vec<uint32_t>& fingerId, uint32_t remaining) {
+        size_t n = fingerId.size();
+        ALOGD("onSyncTemplates: dev=%" PRIu64 " count=%zu rem=%u", deviceId, n, remaining);
+        if (mEnumerateDone && !mEnumerateDone->load()) {
+            if (n == 0) {
+                if (remaining == 0) mEnumerateDone->store(true);
+                return mClientCallback->onEnumerate(deviceId, 0, 0, remaining);
+            }
+            for (size_t i = 0; i < n; i++) {
+                uint32_t rem = remaining + static_cast<uint32_t>(n - 1 - i);
+                if (rem == 0) mEnumerateDone->store(true);
+                mClientCallback->onEnumerate(deviceId, fingerId[i], 0, rem);
+            }
+        }
+        return Void();
+    }
     Return<void> onFingerprintCmd(int32_t deviceId, const hidl_vec<uint32_t>& groupId, uint32_t remaining) { return Void(); }
     Return<void> onImageInfoAcquired(uint32_t type, uint32_t quality, uint32_t match_score) { return Void(); }
     Return<void> onMonitorEventTriggered(uint32_t type, const hidl_string& data) { return Void(); }
@@ -76,6 +98,7 @@ public:
 
 private:
     sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> mClientCallback;
+    std::atomic<bool>* mEnumerateDone;
 
     Return<android::hardware::biometrics::fingerprint::V2_1::FingerprintAcquiredInfo> OplusToAOSPFingerprintAcquiredInfo(vendor::oplus::hardware::biometrics::fingerprint::V2_1::FingerprintAcquiredInfo info) {
         switch(info) {
@@ -110,8 +133,10 @@ private:
 
 Return<uint64_t> BiometricsFingerprint::setNotify(
         const sp<IBiometricsFingerprintClientCallback>& clientCallback) {
-    mOplusClientCallback = new OplusClientCallback(clientCallback);
-    return mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
+    mOplusClientCallback = new OplusClientCallback(clientCallback, &mEnumerateDone);
+    mDeviceId = mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
+    ALOGD("setNotify: devId=%" PRIu64, mDeviceId);
+    return mDeviceId;
 }
 
 Return<RequestStatus> BiometricsFingerprint::OplusToAOSPRequestStatus(vendor::oplus::hardware::biometrics::fingerprint::V2_1::RequestStatus req) {
@@ -164,7 +189,30 @@ Return<RequestStatus> BiometricsFingerprint::cancel()  {
 }
 
 Return<RequestStatus> BiometricsFingerprint::enumerate()  {
-    return OplusToAOSPRequestStatus(mOplusBiometricsFingerprint->enumerate());
+    mEnumerateDone.store(false);
+    uint64_t seq = mEnumerateSeq.fetch_add(1) + 1;
+    RequestStatus ret = OplusToAOSPRequestStatus(mOplusBiometricsFingerprint->enumerate());
+    ALOGD("enumerate: ret=%d", static_cast<int>(ret));
+    if (ret != RequestStatus::SYS_OK) {
+        ALOGE("enumerate failed (%d), synthesizing empty onEnumerate", static_cast<int>(ret));
+        mEnumerateDone.store(true);
+        if (mOplusClientCallback != nullptr) {
+            mOplusClientCallback->onEnumerate(mDeviceId, 0, 0, 0);
+        }
+        return ret;
+    }
+    sp<vendor::oplus::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> cb = mOplusClientCallback;
+    uint64_t devId = mDeviceId;
+    std::thread([this, seq, cb, devId]() {
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+        if (mEnumerateSeq.load() == seq && !mEnumerateDone.exchange(true)) {
+            ALOGW("enumerate timed out waiting for Oplus callback; synthesizing empty onEnumerate");
+            if (cb != nullptr) {
+                cb->onEnumerate(devId, 0, 0, 0);
+            }
+        }
+    }).detach();
+    return ret;
 }
 
 Return<RequestStatus> BiometricsFingerprint::remove(uint32_t gid, uint32_t fid)  {
@@ -173,7 +221,9 @@ Return<RequestStatus> BiometricsFingerprint::remove(uint32_t gid, uint32_t fid) 
 
 Return<RequestStatus> BiometricsFingerprint::setActiveGroup(uint32_t gid,
     const hidl_string& storePath)  {
-    return OplusToAOSPRequestStatus(mOplusBiometricsFingerprint->setActiveGroup(gid, storePath));
+    RequestStatus ret = OplusToAOSPRequestStatus(mOplusBiometricsFingerprint->setActiveGroup(gid, storePath));
+    ALOGD("setActiveGroup: gid=%u path=%s ret=%d", gid, storePath.c_str(), static_cast<int>(ret));
+    return ret;
 }
 
 Return<RequestStatus> BiometricsFingerprint::authenticate(uint64_t operationId, uint32_t gid)  {
