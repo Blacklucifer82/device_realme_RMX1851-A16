@@ -110,7 +110,6 @@ ro.bluetooth.a2dp_offload.supported=true
 # Camera
 vendor.camera.aux.packageexcludelist=org.telegram.messenger,org.thunderdog.challegram,us.zoom.videomeetings
 vendor.camera.aux.packagelist=com.oppo.camera,org.lineageos.aperture,com.google.android.GoogleCamera,com.camera.lmc84r7
-persist.vendor.camera.privapp.list=com.oppo.camera,org.lineageos.aperture,com.google.android.GoogleCamera,com.camera.lmc84r7
 persist.camera.HAL3.enabled=1
 persist.camera.gyro.disable=1
 persist.vendor.camera.is_type=0
