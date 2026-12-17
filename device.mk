@@ -143,7 +143,8 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.1-service.RMX1851
 
 # FM
-PRODUCT_COPY_FILES += \n    $(LOCAL_PATH)/configs/qcom.fmradio.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/qcom.fmradio.xml
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/qcom.fmradio.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/qcom.fmradio.xml
 
 PRODUCT_PACKAGES += \
     FM2 \
