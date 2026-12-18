@@ -18,6 +18,9 @@
 #define ANDROID_HARDWARE_BIOMETRICS_FINGERPRINT_V2_1_BIOMETRICSFINGERPRINT_H
 
 #include <atomic>
+#include <mutex>
+#include <string>
+#include <vector>
 #include <log/log.h>
 #include <android/log.h>
 #include <hardware/hardware.h>
@@ -68,6 +71,11 @@ private:
     uint64_t mDeviceId = 0;
     std::atomic<uint64_t> mEnumerateSeq{0};
     std::atomic<bool> mEnumerateDone{true};
+    std::mutex mStoreLock;
+    std::string mStorePath;
+    uint32_t mActiveGid = 0;
+    std::vector<uint32_t> loadEnrolledFidsLocked();
+    void updateEnrolledFids(uint32_t fid, bool add);
     static Return<RequestStatus> OplusToAOSPRequestStatus(vendor::oplus::hardware::biometrics::fingerprint::V2_1::RequestStatus req);
 };
 

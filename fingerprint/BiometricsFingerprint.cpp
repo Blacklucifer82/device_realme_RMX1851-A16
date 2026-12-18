@@ -22,7 +22,10 @@
 
 #include <inttypes.h>
 #include <unistd.h>
+#include <algorithm>
 #include <chrono>
+#include <fstream>
+#include <functional>
 #include <thread>
 
 namespace android {
@@ -38,10 +41,16 @@ BiometricsFingerprint::BiometricsFingerprint() {
 
 class OplusClientCallback : public vendor::oplus::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback {
 public:
-    OplusClientCallback(sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> clientCallback, std::atomic<bool>* enumerateDone)
-        : mClientCallback(clientCallback), mEnumerateDone(enumerateDone) {}
+    using FidUpdateFn = std::function<void(uint32_t, bool)>;
+
+    OplusClientCallback(sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> clientCallback,
+                        std::atomic<bool>* enumerateDone, FidUpdateFn fidUpdate)
+        : mClientCallback(clientCallback), mEnumerateDone(enumerateDone), mFidUpdate(std::move(fidUpdate)) {}
     Return<void> onEnrollResult(uint64_t deviceId, uint32_t fingerId,
         uint32_t groupId, uint32_t remaining) {
+        if (remaining == 0 && fingerId != 0 && mFidUpdate) {
+            mFidUpdate(fingerId, true);
+        }
         return mClientCallback->onEnrollResult(deviceId, fingerId, groupId, remaining);
     }
 
@@ -61,6 +70,9 @@ public:
 
     Return<void> onRemoved(uint64_t deviceId, uint32_t fingerId, uint32_t groupId,
         uint32_t remaining) {
+        if (mFidUpdate) {
+            mFidUpdate(fingerId, false);
+        }
         return mClientCallback->onRemoved(deviceId, fingerId, groupId, remaining);
     }
 
@@ -99,6 +111,7 @@ public:
 private:
     sp<android::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> mClientCallback;
     std::atomic<bool>* mEnumerateDone;
+    FidUpdateFn mFidUpdate;
 
     Return<android::hardware::biometrics::fingerprint::V2_1::FingerprintAcquiredInfo> OplusToAOSPFingerprintAcquiredInfo(vendor::oplus::hardware::biometrics::fingerprint::V2_1::FingerprintAcquiredInfo info) {
         switch(info) {
@@ -133,10 +146,48 @@ private:
 
 Return<uint64_t> BiometricsFingerprint::setNotify(
         const sp<IBiometricsFingerprintClientCallback>& clientCallback) {
-    mOplusClientCallback = new OplusClientCallback(clientCallback, &mEnumerateDone);
+    mOplusClientCallback = new OplusClientCallback(
+            clientCallback, &mEnumerateDone,
+            [this](uint32_t fid, bool add) { updateEnrolledFids(fid, add); });
     mDeviceId = mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
     ALOGD("setNotify: devId=%" PRIu64, mDeviceId);
     return mDeviceId;
+}
+
+std::vector<uint32_t> BiometricsFingerprint::loadEnrolledFidsLocked() {
+    std::vector<uint32_t> fids;
+    if (mStorePath.empty()) {
+        return fids;
+    }
+    std::ifstream in(mStorePath + "/enrolled_fids");
+    uint32_t fid = 0;
+    while (in >> fid) {
+        if (fid != 0 && std::find(fids.begin(), fids.end(), fid) == fids.end()) {
+            fids.push_back(fid);
+        }
+    }
+    return fids;
+}
+
+void BiometricsFingerprint::updateEnrolledFids(uint32_t fid, bool add) {
+    std::lock_guard<std::mutex> lock(mStoreLock);
+    if (mStorePath.empty()) {
+        return;
+    }
+    std::vector<uint32_t> fids = loadEnrolledFidsLocked();
+    if (add) {
+        if (fid != 0 && std::find(fids.begin(), fids.end(), fid) == fids.end()) {
+            fids.push_back(fid);
+        }
+    } else if (fid == 0) {
+        fids.clear();
+    } else {
+        fids.erase(std::remove(fids.begin(), fids.end(), fid), fids.end());
+    }
+    std::ofstream out(mStorePath + "/enrolled_fids", std::ios::trunc);
+    for (uint32_t id : fids) {
+        out << id << '\n';
+    }
 }
 
 Return<RequestStatus> BiometricsFingerprint::OplusToAOSPRequestStatus(vendor::oplus::hardware::biometrics::fingerprint::V2_1::RequestStatus req) {
@@ -188,28 +239,47 @@ Return<RequestStatus> BiometricsFingerprint::cancel()  {
     return ret;
 }
 
+static void replayEnrolledOrEmpty(
+        const sp<vendor::oplus::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback>& cb,
+        uint64_t devId, uint32_t gid, const std::vector<uint32_t>& fids) {
+    if (cb == nullptr) {
+        return;
+    }
+    if (fids.empty()) {
+        cb->onEnumerate(devId, 0, gid, 0);
+        return;
+    }
+    for (size_t i = 0; i < fids.size(); i++) {
+        uint32_t rem = static_cast<uint32_t>(fids.size() - 1 - i);
+        cb->onEnumerate(devId, fids[i], gid, rem);
+    }
+}
+
 Return<RequestStatus> BiometricsFingerprint::enumerate()  {
     mEnumerateDone.store(false);
     uint64_t seq = mEnumerateSeq.fetch_add(1) + 1;
     RequestStatus ret = OplusToAOSPRequestStatus(mOplusBiometricsFingerprint->enumerate());
     ALOGD("enumerate: ret=%d", static_cast<int>(ret));
+    std::vector<uint32_t> savedFids;
+    uint32_t gid = 0;
+    {
+        std::lock_guard<std::mutex> lock(mStoreLock);
+        savedFids = loadEnrolledFidsLocked();
+        gid = mActiveGid;
+    }
     if (ret != RequestStatus::SYS_OK) {
-        ALOGE("enumerate failed (%d), synthesizing empty onEnumerate", static_cast<int>(ret));
+        ALOGE("enumerate failed (%d), replaying %zu saved fids", static_cast<int>(ret), savedFids.size());
         mEnumerateDone.store(true);
-        if (mOplusClientCallback != nullptr) {
-            mOplusClientCallback->onEnumerate(mDeviceId, 0, 0, 0);
-        }
+        replayEnrolledOrEmpty(mOplusClientCallback, mDeviceId, gid, savedFids);
         return ret;
     }
     sp<vendor::oplus::hardware::biometrics::fingerprint::V2_1::IBiometricsFingerprintClientCallback> cb = mOplusClientCallback;
     uint64_t devId = mDeviceId;
-    std::thread([this, seq, cb, devId]() {
+    std::thread([this, seq, cb, devId, gid, savedFids]() {
         std::this_thread::sleep_for(std::chrono::seconds(2));
         if (mEnumerateSeq.load() == seq && !mEnumerateDone.exchange(true)) {
-            ALOGW("enumerate timed out waiting for Oplus callback; synthesizing empty onEnumerate");
-            if (cb != nullptr) {
-                cb->onEnumerate(devId, 0, 0, 0);
-            }
+            ALOGW("enumerate timed out waiting for Oplus callback; replaying %zu saved fids", savedFids.size());
+            replayEnrolledOrEmpty(cb, devId, gid, savedFids);
         }
     }).detach();
     return ret;
@@ -221,6 +291,11 @@ Return<RequestStatus> BiometricsFingerprint::remove(uint32_t gid, uint32_t fid) 
 
 Return<RequestStatus> BiometricsFingerprint::setActiveGroup(uint32_t gid,
     const hidl_string& storePath)  {
+    {
+        std::lock_guard<std::mutex> lock(mStoreLock);
+        mActiveGid = gid;
+        mStorePath = storePath.c_str();
+    }
     RequestStatus ret = OplusToAOSPRequestStatus(mOplusBiometricsFingerprint->setActiveGroup(gid, storePath));
     ALOGD("setActiveGroup: gid=%u path=%s ret=%d", gid, storePath.c_str(), static_cast<int>(ret));
     return ret;
