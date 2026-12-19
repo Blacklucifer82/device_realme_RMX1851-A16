@@ -8,24 +8,21 @@ ro.camera.relight.enable=0
 ro.camera.attr.detect.enable=1
 camera.disable_zsl_mode=true
 vendor.camera.aux.packagelist=com.android.camera,org.lineageos.aperture,com.google.android.GoogleCamera
-persist.vendor.camera.privapp.list=com.android.camera,org.lineageos.aperture,com.google.android.GoogleCamera
 
 # Charger
 ro.charger.enable_suspend=true
 
 # Data modules
-persist.data.df.dev_name=rmnet_usb0 
-persist.vendor.data.mode=concurrent 
-ro.vendor.use_data_netmgrd=true 
-persist.data.df.agg.dl_pkt=10 
-persist.data.df.agg.dl_size=4096 
-persist.data.df.dl_mode=5 
-persist.data.df.iwlan_mux=9 
-persist.data.df.mux_count=8 
-persist.data.df.ul_mode=5 
-persist.data.netmgrd.qos.enable=true 
-persist.data.profile_update=true 
-persist.data.wda.enable=true 
+persist.data.df.dev_name=rmnet_usb0
+persist.data.df.agg.dl_pkt=10
+persist.data.df.agg.dl_size=4096
+persist.data.df.dl_mode=5
+persist.data.df.iwlan_mux=9
+persist.data.df.mux_count=8
+persist.data.df.ul_mode=5
+persist.data.netmgrd.qos.enable=true
+persist.data.profile_update=true
+persist.data.wda.enable=true
 persist.rmnet.data.enable=true
 
 # Dex
@@ -41,7 +38,6 @@ dalvik.vm.image-dex2oat-cpu-set=0,1,2,3,4,5,6,7
 dalvik.vm.image-dex2oat-threads=8
 
 # Display post-processing
-persist.vendor.display.lcd.panel=true
 vendor.display.comp_mask=2
 ro.qualcomm.cabl=0
 ro.vendor.display.ad=1
@@ -78,7 +74,6 @@ debug.cpurend.vsync=false
 
 # IMS
 persist.sys.radio.force_lte_ca=true
-persist.vendor.ims.disableUserAgent=0
 persist.data.iwlan.enable=true
 persist.dbg.ims_volte_enable=1
 
@@ -106,33 +101,18 @@ ro.vendor.qti.va_aosp.support=1
 persist.rcs.supported=1
 
 # RIL
-DEVICE_PROVISIONED=1 
-persist.radio.multisim.config=dsds 
-persist.vendor.radio.apm_sim_not_pwdn=1 
-persist.vendor.radio.custom_ecc=1 
-persist.vendor.radio.flexmap_type=none 
-persist.vendor.radio.force_on_dc=true 
-persist.vendor.radio.procedure_bytes=SKIP 
-persist.vendor.radio.rat_on=combine 
-persist.vendor.radio.report_codec=1 
-persist.vendor.radio.sib16_support=1 
-persist.radio.atfwd.start=true 
-persist.vendor.radio.lte_vrte_ltd=1 
-persist.vendor.radio.cs_srv_type=1 
-persist.radio.VT_ENABLE=1 
-persist.radio.volte.dan_support=true 
-persist.data.iwlan=1 
-persist.data.iwlan.ipsec.ap=1 
-persist.sys.cust.lte_config=true 
-service.qti.ims.enabled=1 
-persist.vendor.qti.telephony.vt_cam_interface=2
+DEVICE_PROVISIONED=1
+persist.radio.multisim.config=dsds
+persist.radio.atfwd.start=true
+persist.radio.VT_ENABLE=1
+persist.radio.volte.dan_support=true
+persist.data.iwlan=1
+persist.data.iwlan.ipsec.ap=1
+persist.sys.cust.lte_config=true
+service.qti.ims.enabled=1
 ril.subscription.types=NV,RUIM
 ro.telephony.default_network=22,22
 telephony.lteOnCdmaDevice=1
-persist.vendor.ims.disableADBLogs=1
-persist.vendor.ims.disableDebugLogs=1
-persist.vendor.ims.disableIMSLogs=1
-persist.vendor.ims.disableQXDMLogs=1
 persist.sys.fflag.override.settings_provider_model=false
 
 # Sensors
@@ -144,8 +124,6 @@ persist.sys.enable.oscar=0
 persist.sys.oscar.dc=1
 
 # SSR
-persist.vendor.ssr.enable_ramdumps=0
-persist.vendor.ssr.restart_level=ALL_ENABLE
 
 # Wi-Fi display
 persist.debug.wfd.enable=1
