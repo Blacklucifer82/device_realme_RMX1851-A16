@@ -106,6 +106,34 @@ on property:init.svc.vendor.charger=running
     mount tmpfs tmpfs /data
     start vendor.thermal-engine
 
+on property:init.svc.charger=running
+    # Keep one LITTLE and one big
+    write /sys/devices/system/cpu/cpu1/online 0
+    write /sys/devices/system/cpu/cpu2/online 0
+    write /sys/devices/system/cpu/cpu3/online 0
+    write /sys/devices/system/cpu/cpu4/online 0
+    write /sys/devices/system/cpu/cpu5/online 0
+    write /sys/devices/system/cpu/cpu7/online 0
+
+    wait /dev/block/bootdevice
+
+    # Enable eMMC 5.1 powersaving
+    write /sys/class/mmc_host/mmc0/clk_scaling/enable 1
+
+    # Turn on sleep modes
+    write /sys/module/lpm_levels/parameters/sleep_disabled 0
+
+    write /sys/module/msm_thermal/parameters/enabled "N"
+
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    mkdir /mnt/vendor/persist
+    chown root system /mnt/vendor/persist
+    chmod 0771 /mnt/vendor/persist
+    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist nosuid nodev barrier=1
+
+    mount tmpfs tmpfs /data
+    start vendor.thermal-engine
+
 on enable-low-power
     # Set the default IRQ affinity to the silver cluster. When a
     # CPU is isolated/hotplugged, the IRQ affinity is adjusted
