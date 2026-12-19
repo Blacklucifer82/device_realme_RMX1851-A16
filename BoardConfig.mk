@@ -7,7 +7,6 @@
 DEVICE_PATH := device/realme/RMX1851
 
 BUILD_BROKEN_DUP_RULES := true
-BUILD_BROKEN_ENFORCE_SYSPROP_OWNER := true
 
 # Architecture
 TARGET_ARCH := arm64
@@ -172,7 +171,6 @@ BOARD_SEPOLICY_M4DEFS += \
 TARGET_USE_AOSP_SURFACEFLINGER := true
 
 # Updater
-AB_OTA_UPDATER := false
 
 # Torch Light Strength
 $(call soong_config_set,libcameraservice,ext_lib,//$(DEVICE_PATH):libcameraservice_extension.RMX1851)
